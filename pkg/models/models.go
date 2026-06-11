@@ -41,3 +41,10 @@ type SearchResult struct {
 	Score   int     `json:"score"`
 	Snippet string  `json:"snippet"`
 }
+
+type CompareItem struct {
+	Number   int    `json:"number"`
+	Content1 string `json:"content1"`
+	Content2 string `json:"content2"`
+	Diff     string `json:"diff"`
+}

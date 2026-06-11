@@ -127,6 +127,20 @@ func (s *Store) Sections(lawID string) ([]models.Section, error) {
 	return sections, err
 }
 
+func (s *Store) ArticlesByRange(lawID string, from, to int) ([]models.Article, error) {
+	articles, err := s.Articles(lawID)
+	if err != nil {
+		return nil, err
+	}
+	var result []models.Article
+	for _, a := range articles {
+		if a.Number >= from && a.Number <= to {
+			result = append(result, a)
+		}
+	}
+	return result, nil
+}
+
 func (s *Store) ArticleByNumber(lawID string, number int) (models.Article, error) {
 	var article models.Article
 	err := s.db.View(func(tx *bbolt.Tx) error {
